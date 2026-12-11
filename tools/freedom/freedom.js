@@ -9,9 +9,10 @@
   let planEdited = false; // step 04 follows step 03 until the user types their own pace
 
   function rates() {
-    const nominal = num("ret") / 100, infl = num("infl") / 100;
+    const nominal = Math.max(-99, num("ret")) / 100;
+    const infl = Math.max(-99, num("infl")) / 100;
     const yearly = $("real").checked ? (1 + nominal) / (1 + infl) - 1 : nominal;
-    return { yearly, monthly: Math.pow(1 + yearly, 1 / 12) - 1 };
+    return { yearly, monthly: Math.pow(Math.max(0.01, 1 + yearly), 1 / 12) - 1 };
   }
   const grow = (start, monthlyAdd, m, months) => {
     let b = start;

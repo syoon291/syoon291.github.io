@@ -13,5 +13,3 @@ Steven Yoon's personal site: https://syoon291.github.io/
 
 Plain HTML, CSS and JavaScript: no build step. Edit and push to `main`; GitHub Pages publishes it.
 Shared styles are in `site.css`, the theme toggle and Menu pane in `site.js` (the header and menu markup is repeated in each page), and the home cards' app screenshots in `img/projects/` (taken with empty or demo data, never personal data).
-
-Spots that still need real details are marked with `TODO` comments in `about/`, `work/` and `contact/`.

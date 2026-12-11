@@ -15,3 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: No page loads a remote script
         run: python3 .github/scripts/check_no_remote_scripts.py
+
+  internal-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No broken internal links or anchors
+        run: python3 .github/scripts/check_internal_links.py

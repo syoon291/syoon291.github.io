@@ -2,14 +2,26 @@
 (function () {
   const root = document.documentElement;
   const KEY = "theme";
+  const mq = matchMedia("(prefers-color-scheme: dark)");
   try { const t = localStorage.getItem(KEY); if (t === "light" || t === "dark") root.dataset.theme = t; } catch {}
+
+  const getTheme = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+  const syncThemeButtons = () => {
+    const isDark = getTheme() === "dark";
+    for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    }
+  };
+  syncThemeButtons();
+  if (typeof mq.addEventListener === "function") mq.addEventListener("change", syncThemeButtons);
 
   document.addEventListener("click", (e) => {
     if (!e.target.closest("[data-theme-toggle]")) return;
-    const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
+    const next = getTheme() === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try { localStorage.setItem(KEY, next); } catch {}
+    syncThemeButtons();
   });
 
   // Menu pane: a modal <dialog>, so the browser traps focus, Esc closes it and focus returns to the button.
