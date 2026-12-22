@@ -21,10 +21,15 @@ Static personal portfolio and tools hub hosted on GitHub Pages. Plain HTML, CSS,
 
 | Path | Role |
 | --- | --- |
-| `index.html`, `site.css`, `site.js` | Home page (Apps & Projects), theme toggle (`light`/`dark`), accessible dialog menu. |
+| `index.html`, `site.css`, `site.js` | Home page (Apps & Projects; the tane card opens the sample library at `?demo=1#today` without account setup), theme toggle (`light`/`dark`), accessible dialog menu. |
 | `about/`, `work/`, `skills/`, `contact/` | Static profile pages sharing `site.css` and `site.js`. |
-| `tools/freedom/` | Browser-only financial independence calculator (`freedom.js`). |
+| `tools/freedom/` | Browser-only financial independence calculator (`freedom.js`). Switching monthly/yearly spending converts the display, not the underlying annual total. Only editing the spending input replaces that total, so toggling units never compounds rounding. |
 | `workout/` & `workout/legacy/` | Legacy Liftlog pages (vendored Bootstrap 5.2.3 & Font Awesome 6.3.0; primary app is now `genki`). |
+
+## Doc Index
+
+- [DESIGN.md](DESIGN.md) — visual system and responsive layout.
+- [worklog/](worklog/) — release entries by PR.
 
 ## Same-Origin Security
 

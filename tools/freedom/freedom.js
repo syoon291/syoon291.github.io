@@ -6,6 +6,13 @@
   const compact = (v) => Math.abs(v) >= 1e6 ? "$" + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M" : Math.abs(v) >= 1e3 ? "$" + Math.round(v / 1e3) + "k" : money(v);
 
   let period = "month";
+  // Switching units is a display choice. Never compound rounding from the displayed value.
+  const readAnnualSpend = () => Math.max(0, num("spend")) * (period === "month" ? 12 : 1);
+  let annualSpend = readAnnualSpend();
+  const formatSpend = () => {
+    $("spend").value = (annualSpend / (period === "month" ? 12 : 1))
+      .toLocaleString("en-US", { maximumFractionDigits: 2 });
+  };
   let planEdited = false; // step 04 follows step 03 until the user types their own pace
 
   function rates() {
@@ -23,7 +30,6 @@
   function compute() {
     const start = Math.max(0, num("start"));
     const { yearly, monthly: m } = rates();
-    const annualSpend = Math.max(0, num("spend")) * (period === "month" ? 12 : 1);
     const wr = Math.max(0.1, num("wr")) / 100;
     const freedom = annualSpend / wr;
 
@@ -112,21 +118,22 @@
   }
 
   // Format money inputs with thousands separators when the user leaves the field.
-  for (const id of ["start", "spend", "contrib"]) {
+  $("spend").addEventListener("blur", formatSpend);
+  for (const id of ["start", "contrib"]) {
     $(id).addEventListener("blur", () => { const v = num(id); $(id).value = v ? Math.round(v).toLocaleString("en-US") : "0"; });
   }
   document.addEventListener("input", (e) => {
+    if (e.target.id === "spend") annualSpend = readAnnualSpend();
     if (e.target.id === "contrib" || e.target.id === "years") planEdited = true;
     compute();
   });
   document.addEventListener("change", compute);
   document.addEventListener("click", (e) => {
     const p = e.target.closest("[data-period]");
-    if (p) {
+    if (p && period !== p.dataset.period) {
       period = p.dataset.period;
       for (const b of document.querySelectorAll("[data-period]")) b.setAttribute("aria-pressed", String(b === p));
-      const v = num("spend");
-      $("spend").value = Math.round(period === "year" ? v * 12 : v / 12).toLocaleString("en-US");
+      formatSpend();
       compute();
     }
     if (e.target.id === "reset-plan") { planEdited = false; compute(); }
