@@ -36,11 +36,33 @@ The calculator and Liftlog show a JavaScript requirement and a link to the relev
 
 Separate repositories serve Nihongo Ears (`/nihongo/`), genki (`/genki/`), tane (`/tane/?demo=1#today` opens the sample library) and shiori (`/shiori/`). Check these links on the deployed domain.
 
+## Keyboard Navigation
+
+“Skip to content” targets the focusable main landmark (`#top`). Menu and Preview focus their opener before showing the dialog so the browser can return focus on close. Liftlog uses Left/Right, Home and End to select tabs and move focus.
+
 ## Gallery
 
 Without JavaScript, each card links to the app and its build notes under `/work/#<project>`. JavaScript enables Grid and List. With modal dialog support, Preview replaces the notes link and puts both links inside the dialog. Liftlog keeps the fallback if its generator is unavailable.
 
 Each opening clones a fresh HTML template. Fictional examples reset on reopening and never read or write app records. The Nihongo Ears preview plays three short public speech samples from [syoon291/nihongo](https://github.com/syoon291/nihongo), served on demand from `audio/`. The browser remembers theme and layout in local storage under `theme` and `portfolio.layout` when available.
+
+## Liftlog Storage and Recovery
+
+`workout/app.js` saves the plan, sessions, settings and unfinished workout together in local storage under `liftlog.v1`. Drafts preserve typed values across successful saves and lock the unit until Finish or Discard. Weights accept a decimal point or comma and up to two decimal places. Completed sets store kilograms, positive whole reps and nonnegative whole reps in reserve.
+
+Finish requires reps on checked sets, advances the plan and clears the draft only after the write succeeds. If saving fails, a warning stays visible and the draft remains in the open tab for retry. A leave warning is active while a write is pending or a live edit remains unsaved.
+
+If a reload interrupts a queued save, the page attempts to leave a one-use copy of its live state and prior snapshot in this tab's session storage. On startup Liftlog validates the edit and retries it only if the saved log is unchanged. It never replays an uncommitted erase, delete, import or Finish. Closing the tab, a blocked store or an abrupt browser stop can still lose unsaved edits.
+
+Liftlog compares the stored text with its last snapshot before every write. Browsers with Web Locks also serialize writes under the exclusive `liftlog.v1` lock. Opening the log requests the lock only if immediately available, so a busy tab cannot stall the reader. Any edits still wait for an exclusive lock. A failed lock request never falls back to an unlocked write. Browsers without Web Locks retain the snapshot check alone, so simultaneous writes there can still race.
+
+A tab can receive the lock before it sees another tab's localStorage update. On the locked save path, IndexedDB (`liftlog-revisions`, store `edits`) holds only a SHA-256 fingerprint of the saved text, never workout contents. Each writer checks the old fingerprint and reserves the new one in one transaction. The transaction must complete before the writer checks and replaces the localStorage text. A failed replacement attempts to restore the old fingerprint.
+
+If the fingerprint and text disagree on startup, reload and check other tabs before choosing a copy or restoring a backup. The only automatic exception is a validated live edit from this tab whose base still matches the stored text and whose contents exactly match the reservation. If revision storage is unavailable, the log stays read-only and the original text can be downloaded when accessible. Wait for the saved session summary before closing the tab. Leaving earlier can preserve a draft instead of completing Finish.
+
+JSON backups retain the complete v1 format and exclude drafts. Load and restore validate settings, plans, exercise IDs, session labels, dates and sets. Only local data may include a draft. Restore asks before replacing an existing workout log and applies the replacement only after saving it.
+
+If storage access fails at launch, Liftlog offers Reload. If the stored text is readable but invalid, Download original preserves the raw text before a confirmed restore from a valid backup.
 
 ## Same-Origin Security
 
@@ -48,12 +70,12 @@ The portfolio shares an origin with installed apps that store browser credential
 
 ## Local Checks and Deployment
 
-Serve the repository root over HTTP. See [the test manifest](../.claude/test-manifest.json) for server settings, routes and both fast checks. [Checks](../.github/workflows/checks.yml) runs the remote-script and internal-link checks on pull requests and pushes to `main`. GitHub Pages publishes `main` directly.
+Serve the repository root over HTTP. See [the test manifest](../.claude/test-manifest.json) for server settings, routes and four fast checks. [Checks](../.github/workflows/checks.yml) runs the remote-script, internal-link, navigation markup and Liftlog save/recovery tests on pull requests and pushes to `main`. GitHub Pages publishes `main` directly.
 
 ## Doc Index
 
 | Document | Scope |
 | --- | --- |
-| [Architecture](architecture.md) | Routes, gallery behavior, security and deployment. |
+| [Architecture](architecture.md) | Routes, gallery behavior, Liftlog storage, security and deployment. |
 | [DESIGN.md](DESIGN.md) | Visual system, assets and responsive layout. |
 | [worklog/](worklog/) | Release entries by PR. |
