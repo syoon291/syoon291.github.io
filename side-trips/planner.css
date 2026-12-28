@@ -1,0 +1,46 @@
+.plan-actions {margin-top:16px;gap:6px}
+.edit-order {list-style:none;padding:0}
+.edit-row,.add-place {display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.45;border-top:1px solid var(--line);min-width:0;width:100%;padding:12px 0;text-align:left}
+.edit-row:last-child {border-bottom:1px solid var(--line)}
+.edit-row > div:first-child {min-width:0}
+.edit-row .row {gap:1px;flex-wrap:nowrap;flex:none}
+.edit-row button:disabled {opacity:.47;background:none}
+.planner .edit-foot {position:sticky;bottom:0;background:var(--surface);padding:13px 0 15px;border-top:1px solid var(--line);z-index:2}
+.planner .body:has(.edit-foot) {padding-bottom:0}
+.planner {scroll-padding-block:78px}
+.planner .stack {grid-template-columns:minmax(0,1fr)}
+.add-place .small {display:block;margin-top:4px}
+.add-place .icon {color:var(--pine);margin-left:5px}
+.add-place:hover {color:var(--pine);background:var(--tint)}
+.owner-note {white-space:pre-wrap}
+#pick-map {display:block;height:clamp(204px,34dvh,310px);width:100%;border-radius:14px;cursor:crosshair;background:var(--wash);touch-action:manipulation}
+#pick-map+.row {gap:3px;margin:7px 0 12px}
+.coordinates {grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:450px){
+ .edit-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px}
+ .edit-row strong {font-size:.94rem}
+ .edit-row .row {gap:0}
+ .edit-row .icon {width:18px}
+ .edit-foot button {flex:auto}
+ .plan-actions .btn {font-size:.875rem;padding:10px}
+}
+.schedule-issues {display:grid;gap:10px;margin-top:10px;font-size:.95rem}
+.schedule-issues .inline {color:inherit}
+.schedule-issues .btn {justify-self:start;color:inherit;padding-inline:3px}
+.day-warning {margin:8px 0 0}
+.day-warning p {margin-top:3px}
+.minute-list summary {font-weight:660;cursor:pointer;padding:12px 0;min-height:44px;color:var(--pine)}
+.minute-field {grid-template-columns:minmax(0,1fr) 93px;align-items:center;padding-block:9px;border-bottom:1px solid var(--line)}
+.minute-field small {display:block;font-size:.95rem}
+.timing-shortcuts {margin-top:-14px}
+.timing-shortcuts .btn {padding:6px 2px}
+.edit-foot .warning-jump {display:flex;align-items:center;justify-content:center;min-height:44px;flex-basis:100%;color:var(--accent);font-size:.91rem;line-height:1.25;font-weight:650;text-align:center;background:var(--peach);border-radius:9px;padding:6px 9px}
+.day-warning,.schedule-issues {scroll-margin-block:105px}
+#time-form input {min-width:0}
+#time-preview .schedule-issues {margin-top:0}
+#time-preview .rule .day-warning {color:var(--accent)}
+@media(max-width:425px) {
+  .plan-actions {gap:3px}
+  .plan-actions .btn {font-size:.84rem;gap:5px;padding-inline:7px}
+  .plan-actions [data-do=saved-places] .icon {display:none}
+}

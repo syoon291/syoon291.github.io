@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://public.api.bsky.app https://mastodon.social https://www.youtube.com/oembed; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffdf9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#202824">
+  <meta name="apple-mobile-web-app-title" content="Side Trips">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Side Trips · A day at a time</title>
+  <meta name="description" content="Six day plans for Sapporo, Kobe, Chiang Mai and Cebu. Adjust a walk, save places and use local phrases and street maps offline.">
+  <meta property="og:title" content="Side Trips · A day at a time">
+  <meta property="og:description" content="Save six walks in four cities, with street maps and local phrases.">
+  <meta property="og:image" content="https://syoon291.github.io/side-trips/photos/odori.jpg">
+  <meta property="og:image:alt" content="Odori Park stretching across central Sapporo">
+  <link rel="canonical" href="https://syoon291.github.io/side-trips/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="./common/compass.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/compass-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="./common/base.css">
+  <link rel="stylesheet" href="trips.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="phone.css">
+  <script type="module" src="app.js" blocking="render"></script>
+</head>
+<body>
+  <a class="skip skip-link" href="#app">Skip to the day plan</a>
+  <header class="header" id="header"></header>
+  <aside class="wrap" id="save-state" role="status" hidden></aside>
+  <main id="app" tabindex="-1">
+    <section class="wrap opening">
+      <h1>Side Trips</h1>
+      <p>Opening your travel guide…</p>
+      <noscript>Enable JavaScript to open the maps and day plans.</noscript>
+      <p><a href="./">Try again</a> · <a href="../work/#side-trips">About Side Trips</a> · <a href="../#projects">All projects</a></p>
+    </section>
+  </main>
+  <nav aria-label="Day shortcuts" class="dock" id="dock"></nav>
+  <footer class="wrap footer row between" id="footer"></footer>
+  <dialog id="sheet" aria-labelledby="sheet-title"><h2 id="sheet-title">Side Trips</h2></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

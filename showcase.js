@@ -39,6 +39,29 @@
     const find = selector => sample.querySelector(selector);
     const button = find(".try");
     switch (id) {
+      case "side-trips": {
+        const stops = [
+          ["09:30", "Odori Park", "テレビ塔はどちらですか？", "Which way to the TV tower?"],
+          ["10:15", "Sapporo TV Tower", "今日は遠くまで見えますか？", "Is the view clear today?"],
+          ["11:20", "Soup Curry GARAKU", "今、何分待ちですか？", "How long is the wait?"],
+          ["13:10", "Tanukikoji Arcade", "味噌ラーメンのお店は近くにありますか？", "Is there a miso ramen shop nearby?"]
+        ];
+        let index = 0;
+        const showStop = () => {
+          const [time, name, japanese, english] = stops[index];
+          find("[data-stage]").textContent = time + " · Stop " + (index + 1) + " of " + stops.length;
+          find("[data-stop]").textContent = name;
+          find("[data-japanese]").textContent = japanese;
+          find("[data-english]").textContent = english;
+          button.textContent = index === stops.length - 1 ? "Back to the park" : "Next stop";
+        };
+        button.addEventListener("click", () => {
+          index = (index + 1) % stops.length;
+          showStop();
+        });
+        showStop();
+        break;
+      }
       case "nihongo": {
         let index = 0;
         const answer = find("[data-answer]");

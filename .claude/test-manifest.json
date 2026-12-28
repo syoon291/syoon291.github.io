@@ -4,12 +4,13 @@
     { "name": "no-remote-scripts", "tier": "fast", "command": "python3 .github/scripts/check_no_remote_scripts.py", "ci": "pr", "notes": "Fails if any page loads a script from another origin: genki shares this origin and keeps a token in the browser." },
     { "name": "internal-links", "tier": "fast", "command": "python3 .github/scripts/check_internal_links.py", "ci": "pr" },
     { "name": "navigation", "tier": "fast", "command": "python3 -B .github/scripts/test_navigation.py", "ci": "pr" },
-    { "name": "liftlog", "tier": "fast", "command": "node --test .github/scripts/liftlog.test.cjs", "ci": "pr", "notes": "Synthetic storage, no network or real profiles." }
+    { "name": "liftlog", "tier": "fast", "command": "node --test .github/scripts/liftlog.test.cjs", "ci": "pr", "notes": "Synthetic storage, no network or real profiles." },
+    { "name": "side-trips", "tier": "fast", "command": "node --test .github/scripts/side-trips/*.test.cjs", "ci": "pr", "notes": "Use Node 24 or later. Covers routing, timing, backups, public readers and the scoped offline cache using synthetic data." }
   ],
   "ports": { "default": 8702 },
   "devServer": { "command": "python3 -m http.server {port}", "port": "{port}", "baseUrl": "http://localhost:{port}" },
   "run": { "web": { "command": "python3 -m http.server {port}", "port": "{port}", "url": "http://localhost:{port}" } },
-  "routes": { "key": ["/", "/work/", "/about/", "/skills/", "/contact/", "/tools/freedom/", "/workout/"], "skip": ["/workout/legacy/"] },
+  "routes": { "key": ["/", "/work/", "/about/", "/skills/", "/contact/", "/tools/freedom/", "/workout/", "/side-trips/"], "skip": ["/workout/legacy/"] },
   "release": { "merge": "merge", "notes": "Merging to main publishes the site through GitHub Pages; there is no build or deploy step of our own." },
   "notes": "Plain HTML/CSS/JS, no build, no auth. /nihongo/, /genki/, /tane/ and /shiori/ are served from separate public repositories under this domain. /workout/legacy/ is the 2023 team project kept as-is."
 }

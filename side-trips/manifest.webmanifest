@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "Side Trips",
+  "short_name": "Side Trips",
+  "description": "Six self-guided days in Sapporo, Kobe, Chiang Mai and Cebu with offline maps and local phrases.",
+  "lang": "en",
+  "display": "standalone",
+  "background_color": "#f6f4ed",
+  "theme_color": "#164e43",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "icons/compass-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icons/compass-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icons/compass-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Sapporo", "url": "./#sapporo/1" },
+    { "name": "Kobe", "url": "./#kobe/1" },
+    { "name": "Chiang Mai", "url": "./#chiangmai/1" },
+    { "name": "Cebu", "url": "./#cebu/1" }
+  ]
+}

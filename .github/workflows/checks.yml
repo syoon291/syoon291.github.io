@@ -24,5 +24,10 @@ jobs:
         run: python3 .github/scripts/check_internal_links.py
       - name: Keyboard navigation and accessible targets
         run: python3 -B .github/scripts/test_navigation.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Workout save and recovery
         run: node --test .github/scripts/liftlog.test.cjs
+      - name: Side Trips guides and offline access
+        run: node --test .github/scripts/side-trips/*.test.cjs

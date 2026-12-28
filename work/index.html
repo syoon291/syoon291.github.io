@@ -5,13 +5,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Build notes · Steven Yoon</title>
-  <meta name="description" content="Behind six apps by Steven Yoon. Read about the engineering choices, open a project or explore the source code.">
+  <meta name="description" content="Behind seven apps by Steven Yoon. Read about the engineering choices, open a project or explore the source code.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-regular.woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
-  <script src="../site.js" defer></script>
+  <script src="../site.js" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -67,6 +67,7 @@
         <a href="#shiori">shiori</a>
         <a href="#freedom">Freedom Calculator</a>
         <a href="#liftlog">Liftlog</a>
+        <a href="#side-trips">Side Trips</a>
       </nav>
       <div>
         <article id="nihongo">
@@ -110,6 +111,13 @@
           <p>My first workout planner was a <a href="/workout/legacy/">team project in 2023</a>. When I rebuilt it, I wanted it to answer the question that comes up after a good session. What should I try next time?</p>
           <p>For weighted exercises, the planner checks the sets at the heaviest weight from the last session. When every one reaches the top of the rep range, it suggests increasing the load. The rules live in a JavaScript module that can run independently of the interface. It also powers the schedule preview on this site.</p>
           <div class="links-row"><a href="/workout/">Open app ↗</a><a href="https://github.com/syoon291/syoon291.github.io/tree/main/workout">Source code ↗</a><a href="https://syoon291.github.io/genki/">Now in genki ↗</a></div>
+        </article>
+        <article id="side-trips">
+          <p class="eyebrow">07 / Travel</p>
+          <h2>Side Trips</h2>
+          <p>Outside a soup curry shop in Sapporo, the most useful question might be “How long is the wait?” I put a phrase like that beside each stop, along with its local name, a map pin and a tip for the visit.</p>
+          <p>The phone stores the four street maps, photos and six day plans together. Before you go, the app checks that all the files are there. A day link shares just the destination and day number. Moving your own pins and notes takes a separate backup that you control.</p>
+          <div class="links-row"><a href="/side-trips/">Open app ↗</a><a href="/side-trips/six-walks.pdf" download="Side-Trips-Six-Walks.pdf">Six walks (PDF) ↓</a><a href="https://github.com/syoon291/syoon291.github.io/tree/main/side-trips">Source code ↗</a></div>
         </article>
       </div>
     </div>

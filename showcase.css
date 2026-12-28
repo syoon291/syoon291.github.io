@@ -41,7 +41,7 @@
 .section-bar h2 { font-size: clamp(36px, 3.6vw, 48px); letter-spacing: -.02em; margin: 0; }
 .section-bar sup { vertical-align: top; display: inline-block; margin: .55em 0 0 .2em; font: 500 14px/1 var(--mono); color: var(--accent); letter-spacing: 0; }
 .views { display: flex; align-items: center; background: var(--surface-2); border-radius: 12px; padding: 3px; }
-.views button { display: grid; place-items: center; width: 44px; height: 38px; border-radius: 9px; background: transparent; border: 0; color: var(--muted); cursor: pointer; }
+.views button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; background: transparent; border: 0; color: var(--muted); cursor: pointer; }
 .views button:hover { color: var(--accent); }
 .views button[aria-pressed=true] { color: var(--ink); background: var(--surface); box-shadow: 0 2px 5px #21160812, 0 0 0 1px #21160808; }
 .views svg { width: 19px; height: 19px; }
@@ -52,6 +52,7 @@
 /* Each card is also a container for the illustrated phone, scaled as a unit. */
 .gallery { display: grid; gap: 24px; }
 .gallery[data-layout=grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.travel { --wash: #d7e9df; --tint: #164e43; --paper: #fffdf9; }
 .nihongo { --wash: #f6dfd6; --tint: #bd3f30; --paper: #fffbf5; }
 .genki { --wash: #dae7ec; --tint: #285a79; --paper: #f6f8fb; }
 .tane { --wash: #e1e9d9; --tint: #3d6748; --paper: #fcfcf4; }
@@ -136,6 +137,26 @@
 .quote span, .projection svg { color: var(--tint); }
 .inbox { font-weight: 600; gap: 1cqw; }
 .projection svg { width: 100%; }
+
+/* The wide travel card keeps its illustration on the same scale as the other phones. */
+.travel-art { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.travel-line { display: none; }
+.walk-view {
+  margin: 2cqw auto; border-radius: 2cqw; padding: 8cqw 1.5cqw 1.5cqw;
+  background: linear-gradient(transparent 10%, #0b221ebd), url("side-trips/photos/odori.jpg") center / cover;
+  color: white; font: 400 5.5cqw var(--serif);
+}
+.walk-stop { border-top: 1px solid #dbdfd8; margin-top: 1.4cqw; padding-top: 1.4cqw; font-size: 2.35cqw; font-weight: 600; }
+.walk-stop b { color: var(--tint); margin-right: 1cqw; font-variant-numeric: tabular-nums; }
+[data-layout=list] .travel-art { display: none; }
+@media (min-width: 901px) {
+  [data-layout=grid] .travel { grid-column: 1 / -1; }
+  [data-layout=grid] .travel p { max-width: 365px; width: 40%; font-size: 17px; }
+  .travel-art { left: auto; width: min(57%, 620px); container-type: inline-size; }
+  .travel-art .phone { right: 12%; top: 9%; }
+  .travel-line { display: block; width: 51%; position: absolute; top: 14%; left: 3%; color: var(--detail); overflow: visible; }
+  .travel-line g { stroke: var(--tint); }
+}
 
 /* Compact index */
 [data-layout=list] { gap: 0; }
@@ -226,7 +247,7 @@
 @media (max-width: 560px) {
   .section-bar h2 { font-size: clamp(27px, 8.4vw, 36px); }
   .section-bar sup { font-size: 11px; margin-left: 0; }
-  .views button { width: 39px; }
+  .views { flex: none; }
   [data-layout=grid] .app { padding: 22px; border-radius: 18px; }
   .app-icon { width: 40px; height: 40px; border-radius: 12px; }
   .app-icon svg { width: 24px; height: 24px; }
