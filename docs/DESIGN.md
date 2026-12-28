@@ -33,6 +33,7 @@ The portfolio pairs an editorial masthead and an illustrated Tokyo skyline with 
 
 - The sticky masthead shows inline navigation and a theme toggle. At 780px and below, a menu dialog replaces the links when available. Otherwise the links wrap in a static header.
 - The two-column gallery becomes one column at 900px and below. The illustration stacks with the introduction at 740px. Grid and List buttons expose their selected state with `aria-pressed`. Each grid card uses a pastel background in light mode and a deeper tint in dark mode. Keep simulated phone screens legible in both.
+- In Grid above 900px, Side Trips spans both columns. Its dashed route sits beside a phone showing the local Odori Park photo and tabular stop times. Use the travel card’s mint `--wash` and pine `--tint`. Hide the route at smaller widths and all travel artwork in List.
 - Keep visible accent focus rings and themed links. Test keyboard navigation, Escape and focus return in both dialogs. At 320×568, check both layouts, the menu and preview controls for clipping and horizontal overflow.
 
 ## 4. Motion & Guardrails

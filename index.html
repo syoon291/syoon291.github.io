@@ -5,12 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Steven Yoon · Software Engineer</title>
-  <meta name="description" content="Explore six apps by software engineer Steven Yoon. Try a Japanese listening drill, plan a workout or see how a savings goal changes.">
+  <meta name="description" content="Explore seven apps by software engineer Steven Yoon. Plan a day in Sapporo, practice Japanese or build a workout.">
   <meta property="og:title" content="Steven Yoon · Software Engineer">
   <meta property="og:image" content="https://syoon291.github.io/img/tokyo.jpg">
   <meta property="og:image:alt" content="A train crossing Tokyo below Mount Fuji">
   <link rel="canonical" href="https://syoon291.github.io/">
-  <meta property="og:description" content="Try six apps I built for everyday life and read the engineering decisions behind them.">
+  <meta property="og:description" content="Try seven apps I built for everyday life and read the engineering decisions behind them.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syoon291.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-regular.woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="showcase.css">
-  <script src="site.js" defer></script>
+  <script src="site.js" defer blocking="render"></script>
   <script src="workout/core.js" defer></script>
   <script src="showcase.js" defer></script>
 </head>
@@ -82,7 +82,7 @@
 
     <section class="wide collection" id="projects" aria-labelledby="projects-title">
       <div class="section-bar">
-        <h2 id="projects-title">Selected projects <sup>06</sup></h2>
+        <h2 id="projects-title">Selected projects <sup>07</sup></h2>
         <div class="views" role="group" aria-label="Project layout" hidden>
           <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
@@ -93,6 +93,46 @@
         </div>
       </div>
       <div class="gallery" data-layout="grid">
+        <article class="app travel" id="side-trips">
+          <div class="identity">
+            <span class="app-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"/></svg></span>
+          </div>
+          <h3>Side Trips</h3>
+          <p>Pick a walk in Sapporo, Kobe, Chiang Mai or Cebu. Take the map, stops and local phrases offline.</p>
+          <div class="actions">
+            <a class="launch" href="/side-trips/" aria-label="Open app · Side Trips">Open app <svg class="glyph outbound" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="notes" href="/work/#side-trips" aria-label="Build notes for Side Trips">Build notes</a>
+          </div>
+          <div class="travel-art" aria-hidden="true">
+            <svg class="travel-line" viewBox="0 0 320 236" fill="none">
+              <path d="M0 187c68 0 122-55 71-72s-36 83 50 57c100-30-6-97 93-125 33-9 54-7 96-43" stroke="currentColor" stroke-dasharray="4 8" stroke-linecap="round" stroke-width="2"/>
+              <g stroke="currentColor" stroke-width="3" fill="var(--wash)">
+                <circle cx="121" cy="172" r="7"/><circle cx="214" cy="47" r="7"/>
+                <path d="M4 181s-17-19-17-30a17 17 0 0 1 34 0c0 11-17 30-17 30Z"/><circle cx="4" cy="151" r="6"/>
+              </g>
+            </svg>
+            <div class="phone">
+              <div class="screen">
+                <div class="statusbar"><span>9:41</span><i></i><svg viewBox="0 0 32 10"><path d="M0 9V7h2v2zm3 0V5h2v4zm3 0V3h2v6zm3 0V1h2v8zM18 3h10v4H18z"/><rect x="16" y="1" width="14" height="8" rx="2" stroke="currentColor" fill="none"/></svg></div>
+                <div class="phone-title">Side Trips</div>
+                <div class="walk-view">Sapporo</div>
+                <small>Day 1 · Central Sapporo</small>
+                <div class="walk-stop"><b>09:30</b> Odori Park</div>
+                <div class="walk-stop"><b>10:15</b> Sapporo TV Tower</div>
+                <div class="walk-stop"><b>11:20</b> Soup Curry GARAKU</div>
+                <div class="walk-stop"><b>13:10</b> Tanukikoji Arcade</div>
+              </div>
+            </div>
+          </div>
+          <template>
+            <p>Walk from Odori Park to lunch in Sapporo. Each stop has a phrase you can use there.</p>
+            <div class="exercise" aria-live="polite" aria-atomic="true">
+              <small data-stage></small><strong data-stop></strong>
+              <span data-japanese lang="ja"></span><span data-english></span>
+            </div>
+            <button class="try" type="button">Next stop</button>
+          </template>
+        </article>
         <article class="app nihongo" id="nihongo">
           <div class="identity">
             <span class="app-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-8v6"/></svg></span>
