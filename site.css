@@ -152,7 +152,8 @@ body > main { flex: 1; width: 100%; }
   .nav .name img { width: 33px; height: auto; }
   .nav .wrap { gap: 0; }
   .nav .theme-btn::before, .menu-ready .primary-nav { display: none; }
-  .menu-ready .menu-btn { display: grid; margin-right: -8px; }
+  .menu-ready .nav .wrap { width: auto; margin-inline: var(--gutter) calc(var(--gutter) - 8px); }
+  .menu-ready .menu-btn { display: grid; }
   html:not(.menu-ready) .nav { position: static; }
   html:not(.menu-ready) .nav .wrap { flex-wrap: wrap; padding-top: 10px; }
   .primary-nav { gap: 0 14px; flex-wrap: wrap; }

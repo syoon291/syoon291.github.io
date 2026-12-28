@@ -150,6 +150,7 @@
       );
       sample.replaceChildren(app.querySelector("template").content.cloneNode(true));
       initSample(app.id);
+      button.focus({ preventScroll: true });
       preview.showModal();
       preview.scrollTop = 0;
     });

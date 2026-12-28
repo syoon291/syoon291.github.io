@@ -2,7 +2,9 @@
   "updated": "2026-12-28",
   "stacks": [
     { "name": "no-remote-scripts", "tier": "fast", "command": "python3 .github/scripts/check_no_remote_scripts.py", "ci": "pr", "notes": "Fails if any page loads a script from another origin: genki shares this origin and keeps a token in the browser." },
-    { "name": "internal-links", "tier": "fast", "command": "python3 .github/scripts/check_internal_links.py", "ci": "pr" }
+    { "name": "internal-links", "tier": "fast", "command": "python3 .github/scripts/check_internal_links.py", "ci": "pr" },
+    { "name": "navigation", "tier": "fast", "command": "python3 -B .github/scripts/test_navigation.py", "ci": "pr" },
+    { "name": "liftlog", "tier": "fast", "command": "node --test .github/scripts/liftlog.test.cjs", "ci": "pr", "notes": "Synthetic storage, no network or real profiles." }
   ],
   "ports": { "default": 8702 },
   "devServer": { "command": "python3 -m http.server {port}", "port": "{port}", "baseUrl": "http://localhost:{port}" },

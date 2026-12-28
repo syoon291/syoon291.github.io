@@ -30,7 +30,7 @@
   const opener = document.querySelector("[data-menu-open]");
   if (menu && opener && typeof menu.showModal === "function") {
     root.classList.add("menu-ready");
-    opener.addEventListener("click", () => { menu.showModal(); opener.setAttribute("aria-expanded", "true"); });
+    opener.addEventListener("click", () => { opener.focus({ preventScroll: true }); menu.showModal(); opener.setAttribute("aria-expanded", "true"); });
     menu.addEventListener("close", () => opener.setAttribute("aria-expanded", "false"));
     menu.addEventListener("click", (e) => {
       if (e.target.closest("[data-menu-close], a")) return menu.close();

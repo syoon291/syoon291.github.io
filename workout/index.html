@@ -57,7 +57,7 @@
     <p class="menu-out"><a href="https://github.com/syoon291">GitHub ↗</a></p>
   </dialog>
 
-  <main id="top" class="wrap">
+  <main id="top" tabindex="-1" class="wrap">
     <section class="hero" style="padding:44px 0 20px">
       <p class="eyebrow">Tool</p>
       <h1 class="display" style="font-size:clamp(40px,8vw,60px)">Lift<em>log</em></h1>
@@ -65,14 +65,14 @@
     </section>
     <p class="tool-help note">Liftlog needs JavaScript to plan and log workouts. Enable it and reload, or <a href="/work/#liftlog">read how the planner works</a>.</p>
 
-    <nav class="tabs" role="tablist" aria-label="Liftlog">
-      <button role="tab" data-tab="plan">Plan</button>
-      <button role="tab" data-tab="train">Train</button>
-      <button role="tab" data-tab="insights">Insights</button>
-      <button role="tab" data-tab="data">Data</button>
-    </nav>
+    <div class="tabs" role="tablist" aria-label="Liftlog">
+      <button type="button" role="tab" id="tab-plan" aria-controls="view" data-tab="plan">Plan</button>
+      <button type="button" role="tab" id="tab-train" aria-controls="view" data-tab="train">Train</button>
+      <button type="button" role="tab" id="tab-insights" aria-controls="view" data-tab="insights">Insights</button>
+      <button type="button" role="tab" id="tab-data" aria-controls="view" data-tab="data">Data</button>
+    </div>
 
-    <div id="view" aria-live="polite"></div>
+    <div id="view" role="tabpanel" tabindex="0"></div>
   </main>
 
   <div class="timer" id="timer" hidden>
