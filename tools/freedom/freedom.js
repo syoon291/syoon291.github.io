@@ -139,4 +139,5 @@
     if (e.target.id === "reset-plan") { planEdited = false; compute(); }
   });
   compute();
+  document.body.classList.add("tool-ready");
 })();

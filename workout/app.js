@@ -186,7 +186,7 @@
       }),
     };
     lastSaved = null;
-    save(); render(); window.scrollTo({ top: $(".tabs").offsetTop - 70, behavior: "smooth" });
+    save(); render(); $("#view").scrollIntoView({ block: "start" });
   }
 
   function finish() {
@@ -208,7 +208,7 @@
     S.next = (d.dayIdx + 1) % S.plan.schedule.length;
     S.draft = null;
     stopTimer();
-    save(); render(); window.scrollTo({ top: $(".tabs").offsetTop - 70, behavior: "smooth" });
+    save(); render(); $("#view").scrollIntoView({ block: "start" });
   }
 
   function savedCard({ session, prs }) {
@@ -508,4 +508,5 @@ weekly = df.resample("W-SUN", on="date").volume.sum()</code></pre>
   });
 
   render();
+  document.body.classList.add("tool-ready");
 })();

@@ -1,6 +1,7 @@
 // Theme toggle (remembers the choice in this browser), menu pane, sticky-nav border, footer year.
 (function () {
   const root = document.documentElement;
+  root.classList.add("js");
   const KEY = "theme";
   const mq = matchMedia("(prefers-color-scheme: dark)");
   try { const t = localStorage.getItem(KEY); if (t === "light" || t === "dark") root.dataset.theme = t; } catch {}
@@ -10,7 +11,7 @@
     const isDark = getTheme() === "dark";
     for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
       btn.setAttribute("aria-pressed", String(isDark));
-      btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      btn.title = isDark ? "Switch to light theme" : "Switch to dark theme";
     }
   };
   syncThemeButtons();
@@ -28,10 +29,11 @@
   const menu = document.getElementById("site-menu");
   const opener = document.querySelector("[data-menu-open]");
   if (menu && opener && typeof menu.showModal === "function") {
+    root.classList.add("menu-ready");
     opener.addEventListener("click", () => { menu.showModal(); opener.setAttribute("aria-expanded", "true"); });
     menu.addEventListener("close", () => opener.setAttribute("aria-expanded", "false"));
     menu.addEventListener("click", (e) => {
-      if (e.target.closest("[data-menu-close]")) return menu.close();
+      if (e.target.closest("[data-menu-close], a")) return menu.close();
       // A click on the backdrop lands on the dialog element itself, outside its box.
       const r = menu.getBoundingClientRect();
       if (e.target === menu && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) menu.close();
