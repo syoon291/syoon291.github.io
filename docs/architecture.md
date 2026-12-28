@@ -3,6 +3,9 @@ owns:
   - index.html
   - site.css
   - site.js
+  - audio/**
+  - showcase.js
+  - .claude/test-manifest.json
   - about/**
   - contact/**
   - work/**
@@ -21,19 +24,36 @@ Static personal portfolio and tools hub hosted on GitHub Pages. Plain HTML, CSS,
 
 | Path | Role |
 | --- | --- |
-| `index.html`, `site.css`, `site.js` | Home page (Apps & Projects; the tane card opens the sample library at `?demo=1#today` without account setup), theme toggle (`light`/`dark`), accessible dialog menu. |
-| `about/`, `work/`, `skills/`, `contact/` | Static profile pages sharing `site.css` and `site.js`. |
+| `index.html`, `showcase.css`, `showcase.js` | Six-project gallery with interactive previews and direct app links. |
+| `site.css`, `site.js` | Shared masthead, theme toggle, menu dialog and footer. Each page includes its own navigation markup. |
+| `work/` | Build notes with a jump link per project, launch links and source links. |
+| `about/`, `skills/`, `contact/` | Background, technical experience and contact options. |
 | `tools/freedom/` | Browser-only financial independence calculator (`freedom.js`). Switching monthly/yearly spending converts the display, not the underlying annual total. Only editing the spending input replaces that total, so toggling units never compounds rounding. |
-| `workout/` & `workout/legacy/` | Legacy Liftlog pages (vendored Bootstrap 5.2.3 & Font Awesome 6.3.0; primary app is now `genki`). |
+| `workout/` | Liftlog planner and workout log. The gallery uses its plan generator in `workout/core.js`. Sticky workout tabs sit below the masthead. |
+| `workout/legacy/` | Original 2023 team project with vendored Bootstrap and Font Awesome. |
 
-## Doc Index
+The calculator and Liftlog show a JavaScript requirement and a link to the relevant build notes until their first successful render.
 
-- [DESIGN.md](DESIGN.md) — visual system and responsive layout.
-- [worklog/](worklog/) — release entries by PR.
+Separate repositories serve Nihongo Ears (`/nihongo/`), genki (`/genki/`), tane (`/tane/?demo=1#today` opens the sample library) and shiori (`/shiori/`). Check these links on the deployed domain.
+
+## Gallery
+
+Without JavaScript, each card links to the app and its build notes under `/work/#<project>`. JavaScript enables Grid and List. With modal dialog support, Preview replaces the notes link and puts both links inside the dialog. Liftlog keeps the fallback if its generator is unavailable.
+
+Each opening clones a fresh HTML template. Fictional examples reset on reopening and never read or write app records. The Nihongo Ears preview plays three short public speech samples from [syoon291/nihongo](https://github.com/syoon291/nihongo), served on demand from `audio/`. The browser remembers theme and layout in local storage under `theme` and `portfolio.layout` when available.
 
 ## Same-Origin Security
 
-Because personal PWAs (`genki`, `nihongo`, `tane`, `shiori`) share the `syoon291.github.io` origin and keep sync tokens in IndexedDB:
+The portfolio shares an origin with installed apps that store browser credentials. Never load remote scripts. Portfolio pages restrict scripts to same-origin files and inline code, load fonts locally and block objects through their CSP meta tags.
 
-- Every HTML page sets a `Content-Security-Policy` `<meta>` restricting scripts to `'self'` (plus the small inline theme bootstrap), styles to `'self'` and Google Fonts, and blocking third-party scripts or objects (`object-src 'none'`).
-- `.github/workflows/checks.yml` runs `.github/scripts/check_no_remote_scripts.py` and `.github/scripts/check_internal_links.py` on every push and PR.
+## Local Checks and Deployment
+
+Serve the repository root over HTTP. See [the test manifest](../.claude/test-manifest.json) for server settings, routes and both fast checks. [Checks](../.github/workflows/checks.yml) runs the remote-script and internal-link checks on pull requests and pushes to `main`. GitHub Pages publishes `main` directly.
+
+## Doc Index
+
+| Document | Scope |
+| --- | --- |
+| [Architecture](architecture.md) | Routes, gallery behavior, security and deployment. |
+| [DESIGN.md](DESIGN.md) | Visual system, assets and responsive layout. |
+| [worklog/](worklog/) | Release entries by PR. |

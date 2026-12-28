@@ -1,7 +1,8 @@
 /* Liftlog: builds on ../site.css tokens. */
 .lift main { padding-bottom: 96px; }
 .lift section { border-top: 0; }
-.tabs { position: sticky; top: 60px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin: 8px 0 16px; background: var(--surface-2); border-radius: 14px; }
+#view { scroll-margin-top: 64px; } /* Sticky tab bar and its bottom gap */
+.tabs { position: sticky; top: calc(var(--nav-height) + 1px); z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin: 8px 0 16px; background: var(--surface-2); border-radius: 14px; }
 .tabs button { border: 0; background: transparent; min-height: 40px; border-radius: 10px; font: 600 14.5px var(--sans); color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 
@@ -21,7 +22,7 @@
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .btn.danger { color: var(--accent); }
 
-.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 8px; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-top: 8px; }
 .day { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg); }
 .day h3 { font-size: 16px; margin-bottom: 6px; }
 .day ol { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }

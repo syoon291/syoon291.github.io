@@ -2,17 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work · Steven Yoon</title>
-  <meta name="description" content="Things Steven Yoon has built: Nihongo Ears, the Freedom Calculator, Liftlog, a graduation system and an HCI course website.">
+  <title>Build notes · Steven Yoon</title>
+  <meta name="description" content="Behind six apps by Steven Yoon. Read about the engineering choices, open a project or explore the source code.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-regular.woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <script src="../site.js" defer></script>
 </head>
@@ -20,13 +17,20 @@
   <a class="skip-link" href="#top">Skip to content</a>
   <header class="nav">
     <div class="wrap">
-      <a class="name" href="/"><i aria-hidden="true"></i>Steven Yoon</a>
-      <a class="app-pill" href="https://syoon291.github.io/nihongo/" title="Nihongo Ears: my Japanese speaking and listening app"><span aria-hidden="true">🗣️</span>Nihongo app</a>
-      <button class="theme-btn" type="button" aria-label="Switch light or dark theme" aria-pressed="false" data-theme-toggle>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <a class="name" href="/"><img src="../favicon.svg" width="39" height="33" alt="">Steven Yoon</a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/work/" aria-current="page">Build notes</a>
+        <a href="/about/">About</a>
+        <a href="/skills/">Skills</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 20.9 13.1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </header>
@@ -39,85 +43,82 @@
     </div>
     <nav aria-label="Site">
       <ul>
-          <li><a href="/"><b>Apps</b><span>What I use every day</span></a></li>
+          <li><a href="/#projects"><b>Projects</b><span>Explore the apps</span></a></li>
+          <li><a href="/work/" aria-current="page"><b>Build notes</b><span>How the projects work</span></a></li>
           <li><a href="/about/"><b>About</b><span>Background and interests</span></a></li>
-          <li><a href="/work/" aria-current="page"><b>Work</b><span>Things I've built</span></a></li>
-          <li><a href="/skills/"><b>Skills</b><span>What I work with</span></a></li>
-          <li><a href="/contact/"><b>Contact</b><span>Say hi</span></a></li>
+          <li><a href="/skills/"><b>Skills</b><span>Languages and tools</span></a></li>
+          <li><a href="/contact/"><b>Contact</b><span>Get in touch</span></a></li>
       </ul>
     </nav>
-    <p class="menu-out"><a href="https://github.com/syoon291">GitHub</a></p>
+    <p class="menu-out"><a href="https://github.com/syoon291">GitHub ↗</a></p>
   </dialog>
 
-  <main id="top">
-    <section class="hero sub">
-      <div class="wrap">
-        <p class="eyebrow">Selected work</p>
-        <h1 class="display">Things <em>I've built</em></h1>
-        <div class="projects">
-
-          <article class="project featured">
-            <div class="top"><h2>Nihongo Ears</h2><span class="badge">Live</span><span class="year">2026</span></div>
-            <dl>
-              <dt>Problem</dt><dd>As a beginner learning Japanese, I needed to understand and answer everyday spoken Japanese, not read kanji. Most apps teach the opposite.</dd>
-              <dt>Built</dt><dd>An installable, offline phone app: audio-first flashcards in romaji, SM-2 spaced repetition, a shadowing mode that times your turn to speak, and a log for phrases used on real people.</dd>
-              <dt>Result</dt><dd>85 high-frequency spoken phrases and words to start, a daily routine I actually keep, and no account or server: progress stays on my phone.</dd>
-            </dl>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Web Speech API</span><span class="tag">Spaced repetition</span></div>
-            <div class="links-row"><a href="https://syoon291.github.io/nihongo/">Open the app →</a><a href="https://github.com/syoon291/nihongo">Code</a></div>
-          </article>
-
-          <article class="project">
-            <div class="top"><h2>Freedom Calculator</h2><span class="badge">Live</span><span class="year">2026</span></div>
-            <dl>
-              <dt>Problem</dt><dd>"How much do I need, and how long will it take?" is the core question of financial independence, and most calculators bury it.</dd>
-              <dt>Built</dt><dd>A one-page, step-by-step calculator: your freedom number, the monthly saving it takes to retire by a target age, and a year-by-year projection with a chart.</dd>
-              <dt>Result</dt><dd>Every number updates as you type, in today's dollars if you want, with no sign-up and nothing sent anywhere.</dd>
-            </dl>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">SVG charts</span><span class="tag">Finance</span></div>
-            <div class="links-row"><a href="../tools/freedom/">Try it →</a></div>
-          </article>
-
-          <article class="project">
-            <div class="top"><h2>Graduation System</h2><span class="year">2022</span></div>
-            <dl>
-              <dt>Problem</dt><dd>Students, advisors and admins each need a different view of degree progress and graduation requirements.</dd>
-              <dt>Built</dt><dd>A role-based web app for a database systems project, with a relational schema for courses, requirements and audits.</dd>
-              <dt>Result</dt><dd>One system that checks a student's record against the degree rules for every role.</dd>
-            </dl>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">MySQL</span></div>
-          </article>
-
-          <article class="project">
-            <div class="top"><h2>HCI Course Website</h2><span class="year">2022</span></div>
-            <dl>
-              <dt>Problem</dt><dd>An online human-computer interaction course needed a home that practiced what it taught.</dd>
-              <dt>Built</dt><dd>A course website designed around HCI principles: clear hierarchy, consistency, and accessible navigation.</dd>
-              <dt>Result</dt><dd>The course's online home: schedule, materials and assignments in one consistent place.</dd>
-            </dl>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">UX</span></div>
-          </article>
-
-          <article class="project">
-            <div class="top"><h2>Liftlog</h2><span class="badge">Live</span><span class="year">2023 → 2026</span></div>
-            <dl>
-              <dt>Problem</dt><dd>Workout apps log sets well, but the useful questions are analytical: am I getting stronger, is each muscle getting enough work, and when should I add weight?</dd>
-              <dt>Built</dt><dd>A rebuild of my 2023 team project as a data-driven planner: a split generator with a volume check, set logging with double-progression suggestions, and insights (RIR-adjusted e1RM trends with a regression fit, weekly sets per muscle against the 10–20 research range, volume, PRs).</dd>
-              <dt>Result</dt><dd>Free, no sign-up, nothing leaves the browser, and a tidy CSV export ready for pandas or SQL.</dd>
-            </dl>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">SVG charts</span><span class="tag">Regression</span><span class="tag">Data modeling</span></div>
-            <div class="links-row"><a href="https://syoon291.github.io/genki/">Now part of genki →</a><a href="../workout/">Liftlog (2026)</a><a href="../workout/legacy/">2023 version</a></div>
-          </article>
-
-        </div>
+  <main id="top" class="wide notebook">
+    <div class="notes-head">
+      <p class="eyebrow">Engineering</p>
+      <h1 class="display">Build <em>notes</em></h1>
+      <p class="lede">A few decisions behind each app, with links to the code.</p>
+    </div>
+    <div class="notes-body">
+      <nav aria-label="Jump to a project">
+        <a href="#nihongo">Nihongo Ears</a>
+        <a href="#genki">genki</a>
+        <a href="#tane">tane</a>
+        <a href="#shiori">shiori</a>
+        <a href="#freedom">Freedom Calculator</a>
+        <a href="#liftlog">Liftlog</a>
+      </nav>
+      <div>
+        <article id="nihongo">
+          <p class="eyebrow">01 / Language learning</p>
+          <h2>Nihongo Ears</h2>
+          <p>I wanted to order food in Japanese without translating each line in my head. So I built a practice loop around the pause in a conversation. Hear a line, say it back, then try replying without a list of choices.</p>
+          <p>The app schedules another review based on how well I recalled the phrase. A service worker makes practice possible offline. If a recording is missing, the browser’s Japanese voice can read the phrase.</p>
+          <div class="links-row"><a href="https://syoon291.github.io/nihongo/">Open app ↗</a><a href="https://github.com/syoon291/nihongo">Source code ↗</a></div>
+        </article>
+        <article id="genki">
+          <p class="eyebrow">02 / Health &amp; fitness</p>
+          <h2>genki</h2>
+          <p>I was already logging sets in <a href="#liftlog">Liftlog</a>. I wanted to see what I’d eaten and how I’d trained on the same day, without entering a full workout plan first.</p>
+          <p>In genki, I can type a set like “3x10 @ 135” between exercises. The workout log and food diary both use IndexedDB, so a bad connection at the gym doesn’t interrupt an entry.</p>
+          <div class="links-row"><a href="https://syoon291.github.io/genki/">Open app ↗</a><a href="https://github.com/syoon291/genki">Source code ↗</a></div>
+        </article>
+        <article id="tane">
+          <p class="eyebrow">03 / Reading &amp; writing</p>
+          <h2>tane</h2>
+          <p>Sometimes I remember one sentence from a video and forget who said it. In tane, I can start from an idea and follow it back to the quote and the original video.</p>
+          <p>I keep my own notes separate from the source material. The daily view pairs one saved idea with a writing question. The public demo uses a fictional library so you can follow the same path without signing in.</p>
+          <div class="links-row"><a href="https://syoon291.github.io/tane/?demo=1#today">Try demo ↗</a><a href="https://github.com/syoon291/tane">Source code ↗</a></div>
+        </article>
+        <article id="shiori">
+          <p class="eyebrow">04 / Developer tools</p>
+          <h2>shiori</h2>
+          <p>A bug is easiest to describe while it’s still on screen. I built a phone inbox so I can dictate a quick note and add the details when I have a keyboard.</p>
+          <p>Saving an idea and sending it to a coding agent are separate decisions. Only tasks I explicitly queue are ready for the command-line tool to pick up. I can move a task back to the inbox if it needs more thought.</p>
+          <div class="links-row"><a href="https://syoon291.github.io/shiori/">Open app ↗</a><a href="https://github.com/syoon291/shiori">Source code ↗</a></div>
+        </article>
+        <article id="freedom">
+          <p class="eyebrow">05 / Finance</p>
+          <h2>Freedom Calculator</h2>
+          <p>I wanted to see what happens to a savings timeline when one expense changes. Each edit updates a target, a monthly contribution and a year-by-year chart in the browser.</p>
+          <p>Switching between annual and monthly spending exposed a rounding problem. Divide $10,000 by 12, display $833.33, then multiply by 12 and four cents disappear. Now I keep the annual total intact until someone edits the amount.</p>
+          <div class="links-row"><a href="/tools/freedom/">Open app ↗</a><a href="https://github.com/syoon291/syoon291.github.io/tree/main/tools/freedom">Source code ↗</a></div>
+        </article>
+        <article id="liftlog">
+          <p class="eyebrow">06 / Workout planning</p>
+          <h2>Liftlog</h2>
+          <p>My first workout planner was a <a href="/workout/legacy/">team project in 2023</a>. When I rebuilt it, I wanted it to answer the question that comes up after a good session. What should I try next time?</p>
+          <p>For weighted exercises, the planner checks the sets at the heaviest weight from the last session. When every one reaches the top of the rep range, it suggests increasing the load. The rules live in a JavaScript module that can run independently of the interface. It also powers the schedule preview on this site.</p>
+          <div class="links-row"><a href="/workout/">Open app ↗</a><a href="https://github.com/syoon291/syoon291.github.io/tree/main/workout">Source code ↗</a><a href="https://syoon291.github.io/genki/">Now in genki ↗</a></div>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
     <div class="wrap">
       <span>© <span data-year>2026</span> Steven Yoon</span>
-      <span>Built by hand, hosted on GitHub Pages. <a href="https://syoon291.github.io/myWebsite/">My first website (2022)</a></span>
+      <nav aria-label="Footer"><a href="/work/">Build notes</a><a href="https://github.com/syoon291">GitHub ↗</a><a href="#top">Back to top ↑</a></nav>
     </div>
   </footer>
 </body>
