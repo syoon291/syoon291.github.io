@@ -123,11 +123,11 @@
 
     <section>
       <p class="step">05</p>
-      <h2>Year by year</h2>
+      <h2 id="yearly-title">Year by year</h2>
       <p class="muted" style="margin:0">Using step 04's pace. The starred row is the year you cross your freedom number.</p>
       <svg class="chart" id="chart" viewBox="0 0 640 240" role="img" aria-label="Balance growth chart"></svg>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Year</th><th>Age</th><th>Put in</th><th>Growth</th><th>Balance</th></tr></thead>
+      <div class="table-wrap" role="region" aria-labelledby="yearly-title" tabindex="0"><table aria-labelledby="yearly-title">
+        <thead><tr><th scope="col">Year</th><th scope="col">Age</th><th scope="col">Put in</th><th scope="col">Growth</th><th scope="col">Balance</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </section>
