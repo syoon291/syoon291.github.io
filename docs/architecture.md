@@ -42,6 +42,8 @@ Separate repositories serve Nihongo Ears (`/nihongo/`), genki (`/genki/`), tane 
 
 “Skip to content” targets the focusable main landmark (`#top`). Menu and Preview focus their opener before showing the dialog so the browser can return focus on close. Liftlog uses Left/Right, Home and End to select tabs and move focus.
 
+In Freedom Calculator, Tab focuses the “Year by year” region. When the table overflows, unmodified Left and Right arrows scroll it horizontally by 48px per press. The table and region share the heading, and each column has a scoped header.
+
 ## Gallery
 
 Without JavaScript, each card links to the app and its build notes under `/work/#<project>`. JavaScript enables Grid and List. With modal dialog support, Preview replaces the notes link and puts both links inside the dialog. Liftlog keeps the fallback if its generator is unavailable.

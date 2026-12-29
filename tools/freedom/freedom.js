@@ -128,6 +128,15 @@
     compute();
   });
   document.addEventListener("change", compute);
+  // In WebKit a quick key tap may end before native horizontal scrolling starts.
+  const projection = document.querySelector(".table-wrap");
+  projection.addEventListener("keydown", (event) => {
+    if (event.target !== projection || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (projection.scrollWidth <= projection.clientWidth) return;
+    event.preventDefault();
+    projection.scrollLeft += event.key === "ArrowRight" ? 48 : -48;
+  });
   document.addEventListener("click", (e) => {
     const p = e.target.closest("[data-period]");
     if (p && period !== p.dataset.period) {
